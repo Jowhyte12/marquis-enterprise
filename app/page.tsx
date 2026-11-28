@@ -13,7 +13,7 @@ const replies: Record<string, string> = {
   integrate: "I can help plan a connection between the tools your team already uses. The right approach depends on those systems.",
 };
 
-const demoBookingUrl = "https://calendar.app.google/Y1rho1ciGhLhhCtG8";
+const demoBookingUrl = "https://calendar.app.google/eLYpscw8537dmcaD6";
 
 export default function Home() {
   const [chatOpen, setChatOpen] = useState(false);
@@ -179,7 +179,7 @@ export default function Home() {
         </div>
         <div className="contact-actions">
           <a className="contact-demo" href={demoBookingUrl} target="_blank" rel="noopener noreferrer" aria-label="Book a demo through Google Calendar">Book a demo <span>→</span></a>
-          <a className="contact-email" href="mailto:johnonuoha70@gmail.com">johnonuoha70@gmail.com</a>
+          <a className="contact-email" href="mailto:nexorasystems15@gmail.com">nexorasystems15@gmail.com</a>
         </div>
       </section>
 
