@@ -17,7 +17,7 @@ export default function Home() {
   const [input, setInput] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: "agent", text: "Hi — I’m Maira, Marquis’s AI concierge. How can I help you today?" },
+    { role: "agent", text: "Hi — I’m Maira, Marquis Enterprise’s AI concierge. How can I help you today?" },
   ]);
 
   async function sendMessage(text: string) {
@@ -62,9 +62,9 @@ export default function Home() {
       <div className="top-note">Practical AI. Built for real businesses. <a href="#contact">Let’s talk <span>→</span></a></div>
 
       <nav className="nav" aria-label="Main navigation">
-        <a className="brand" href="#top" aria-label="Marquis home">
+        <a className="brand" href="#top" aria-label="Marquis Enterprise home">
           <span className="brand-mark">M</span>
-          <span>Marquis<span>.</span></span>
+          <span>Marquis Enterprise<span>.</span></span>
         </a>
         <div className="nav-links">
           <a href="#services">What I do</a>
@@ -91,7 +91,7 @@ export default function Home() {
             <div className="art-ring ring-one" />
             <div className="art-ring ring-two" />
             <div className="art-card">
-              <span className="art-kicker">MARQUIS SYSTEM</span>
+              <span className="art-kicker">MARQUIS ENTERPRISE</span>
               <div className="art-orb">M<span>✦</span></div>
               <div className="art-status"><i /> 24/7 working for you</div>
             </div>
@@ -158,7 +158,7 @@ export default function Home() {
           <div className="portrait-note"><i /> Independent AI developer</div>
         </div>
         <div className="about-copy">
-          <p className="eyebrow navy">About Marquis</p>
+          <p className="eyebrow navy">About Marquis Enterprise</p>
           <h2>Human direction.<br /><em>Digital capability.</em></h2>
           <p>I bring clarity to technical problems. Whether the answer is a simple workflow or a complete AI platform, I focus on tools that are understandable, useful, and built around people.</p>
           <div className="capabilities">
@@ -178,9 +178,9 @@ export default function Home() {
       </section>
 
       <footer className="footer section-shell">
-        <a className="brand" href="#top"><span className="brand-mark">M</span><span>Marquis<span>.</span></span></a>
-        <p>AI systems. Built with purpose.</p>
-        <span>© 2026 MARQUIS</span>
+        <a className="brand" href="#top" aria-label="Marquis Enterprise home"><span className="brand-mark">M</span><span>Marquis Enterprise<span>.</span></span></a>
+        <p>Marquis Enterprise · AI systems built with purpose.</p>
+        <span>© 2026 MARQUIS ENTERPRISE</span>
       </footer>
 
       {chatOpen && (
