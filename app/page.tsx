@@ -1,7 +1,8 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import "./page.css";
+import "./media-backgrounds.css";
 import "./contact-actions.css";
 
 type Message = { role: "agent" | "user"; text: string };
@@ -16,12 +17,33 @@ const replies: Record<string, string> = {
 const demoBookingUrl = "https://calendar.app.google/eLYpscw8537dmcaD6";
 
 export default function Home() {
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
   const [chatOpen, setChatOpen] = useState(false);
   const [input, setInput] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     { role: "agent", text: "Hi — I’m Maira, Nexora Systems’ project concierge for schools, online businesses, and hotels. What would you like to make easier?" },
   ]);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePlayback = () => {
+      if (motionPreference.matches) {
+        video.pause();
+      } else {
+        void video.play().catch(() => {
+          video.dataset.playback = "poster";
+        });
+      }
+    };
+
+    updatePlayback();
+    motionPreference.addEventListener("change", updatePlayback);
+    return () => motionPreference.removeEventListener("change", updatePlayback);
+  }, []);
 
   async function sendMessage(text: string) {
     const message = text.trim();
@@ -80,6 +102,18 @@ export default function Home() {
       </nav>
 
       <section className="hero" id="top">
+        <video
+          ref={heroVideoRef}
+          className="hero-video"
+          muted
+          loop
+          playsInline
+          preload="none"
+          poster="/media/hero-systems.jpg"
+          aria-hidden="true"
+        >
+          <source src="/media/hero-systems.mp4" type="video/mp4" />
+        </video>
         <div className="hero-inner">
           <div className="hero-copy">
             <p className="eyebrow">AI automation + digital systems for schools, online businesses, and hotels</p>
