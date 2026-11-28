@@ -8,8 +8,8 @@ const nunitoSans = Nunito_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Marquis Enterprise — AI & Digital Systems",
-  description: "Marquis Enterprise helps schools, online sellers, and hotels explore practical AI assistants, workflow automation, websites, stores, booking experiences, and integrations.",
+  title: "Nexora Systems — AI & Digital Systems",
+  description: "Nexora Systems helps schools, online sellers, and hotels explore practical AI assistants, workflow automation, websites, stores, booking experiences, and integrations.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

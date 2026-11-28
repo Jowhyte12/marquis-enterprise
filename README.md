@@ -1,6 +1,6 @@
-# Marquis Enterprise
+# Nexora Systems
 
-Marquis Enterprise is a developer and AI automation studio website built with Next.js. It introduces web development, business automation, and AI customer support services, including Maira, the AI concierge.
+Nexora Systems is a developer and AI automation studio website built with Next.js. It introduces web development, business automation, and AI customer support services, including Maira, the AI concierge.
 
 ## Run locally
 

@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import "./page.css";
+import "./contact-actions.css";
 
 type Message = { role: "agent" | "user"; text: string };
 
@@ -12,12 +13,14 @@ const replies: Record<string, string> = {
   integrate: "I can help plan a connection between the tools your team already uses. The right approach depends on those systems.",
 };
 
+const demoBookingUrl = "https://calendar.app.google/Y1rho1ciGhLhhCtG8";
+
 export default function Home() {
   const [chatOpen, setChatOpen] = useState(false);
   const [input, setInput] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: "agent", text: "Hi — I’m Maira, Marquis Enterprise’s project concierge for schools, online businesses, and hotels. What would you like to make easier?" },
+    { role: "agent", text: "Hi — I’m Maira, Nexora Systems’ project concierge for schools, online businesses, and hotels. What would you like to make easier?" },
   ]);
 
   async function sendMessage(text: string) {
@@ -59,15 +62,15 @@ export default function Home() {
 
   return (
     <main>
-      <div className="top-note">Practical technology for schools, online sellers, and hotels. <a href="#contact">Let’s talk <span>→</span></a></div>
+      <div className="top-note">Practical technology for schools, online sellers, and hotels. <a href={demoBookingUrl} target="_blank" rel="noopener noreferrer">Book a demo <span>→</span></a></div>
 
       <nav className="nav" aria-label="Main navigation">
-        <a className="brand" href="#top" aria-label="Marquis Enterprise home">
-          <span className="brand-mark">M</span>
-          <span>Marquis Enterprise<span>.</span></span>
+        <a className="brand" href="#top" aria-label="Nexora Systems home">
+          <span className="brand-mark">N</span>
+          <span>Nexora Systems<span>.</span></span>
         </a>
         <div className="nav-links">
-          <a href="#services">What I do</a>
+          <a href="#services">What we do</a>
           <a href="#work">How it works</a>
           <a href="#about">About</a>
         </div>
@@ -82,7 +85,7 @@ export default function Home() {
             <p className="eyebrow">AI automation + digital systems for schools, online sellers, and hotels</p>
             <h1>Less busywork.<br />More <em>momentum.</em></h1>
             <p className="hero-lead">
-              I help schools, online sellers, and hotels simplify repetitive work, respond to customers faster,
+              We help schools, online sellers, and hotels simplify repetitive work, respond to customers faster,
               and build digital tools around how they operate.
             </p>
           </div>
@@ -91,8 +94,8 @@ export default function Home() {
             <div className="art-ring ring-one" />
             <div className="art-ring ring-two" />
             <div className="art-card">
-              <span className="art-kicker">MARQUIS ENTERPRISE</span>
-              <div className="art-orb">M<span>✦</span></div>
+              <span className="art-kicker">NEXORA SYSTEMS</span>
+              <div className="art-orb">N<span>✦</span></div>
               <div className="art-status"><i /> AI project concierge</div>
             </div>
           </div>
@@ -145,7 +148,7 @@ export default function Home() {
           </div>
           <div className="process">
             <div><span>01</span><h3>Understand</h3><p>We find the bottleneck and define what better looks like.</p></div>
-            <div><span>02</span><h3>Build</h3><p>I design, develop, and connect the right system.</p></div>
+            <div><span>02</span><h3>Build</h3><p>We design, develop, and connect the right system.</p></div>
             <div><span>03</span><h3>Improve</h3><p>We test the outcome and refine it as your business grows.</p></div>
           </div>
         </div>
@@ -154,13 +157,13 @@ export default function Home() {
       <section className="about section-shell" id="about">
         <div className="about-visual">
           <div className="portrait-pattern" />
-          <div className="portrait-letter">M</div>
+          <div className="portrait-letter">N</div>
           <div className="portrait-note"><i /> Independent AI developer</div>
         </div>
         <div className="about-copy">
-          <p className="eyebrow navy">About Marquis Enterprise</p>
+          <p className="eyebrow navy">About Nexora Systems</p>
           <h2>Human direction.<br /><em>Digital capability.</em></h2>
-          <p>I bring clarity to technical problems and build practical tools around the people who use them. From school communications to online sales and hotel guest services, I focus on useful workflows, helpful AI, and digital experiences shaped around your team.</p>
+          <p>We bring clarity to technical problems and build practical tools around the people who use them. From school communications to online sales and hotel guest services, we focus on useful workflows, helpful AI, and digital experiences shaped around your team.</p>
           <div className="capabilities">
             <div><strong>AI</strong><span>Agents & workflows</span></div>
             <div><strong>WEB</strong><span>Stores, sites & apps</span></div>
@@ -174,13 +177,16 @@ export default function Home() {
           <p className="eyebrow navy">Start a project</p>
           <h2>What could your team<br /><em>do with more time?</em></h2>
         </div>
-        <a href="mailto:johnonuoha70@gmail.com">johnonuoha70@gmail.com <span>→</span></a>
+        <div className="contact-actions">
+          <a className="contact-demo" href={demoBookingUrl} target="_blank" rel="noopener noreferrer" aria-label="Book a demo through Google Calendar">Book a demo <span>→</span></a>
+          <a className="contact-email" href="mailto:johnonuoha70@gmail.com">johnonuoha70@gmail.com</a>
+        </div>
       </section>
 
       <footer className="footer section-shell">
-        <a className="brand" href="#top" aria-label="Marquis Enterprise home"><span className="brand-mark">M</span><span>Marquis Enterprise<span>.</span></span></a>
-        <p>Marquis Enterprise · Practical systems for education, commerce, and hospitality.</p>
-        <span>© 2026 MARQUIS ENTERPRISE</span>
+        <a className="brand" href="#top" aria-label="Nexora Systems home"><span className="brand-mark">N</span><span>Nexora Systems<span>.</span></span></a>
+        <p>Nexora Systems · Practical systems for education, commerce, and hospitality.</p>
+        <span>© 2026 NEXORA SYSTEMS</span>
       </footer>
 
       {chatOpen && (

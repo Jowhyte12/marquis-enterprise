@@ -1,0 +1,28 @@
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.contact-actions .contact-demo {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.contact-actions .contact-demo span {
+  font-size: 18px;
+}
+
+.contact-actions .contact-email {
+  font-size: 11px;
+  text-decoration: underline;
+}
