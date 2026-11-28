@@ -62,7 +62,7 @@ export default function Home() {
 
   return (
     <main>
-      <div className="top-note">Practical technology for schools, online sellers, and hotels. <a href={demoBookingUrl} target="_blank" rel="noopener noreferrer">Book a demo <span>→</span></a></div>
+      <div className="top-note">Practical technology for schools, online businesses, and hotels. <a href={demoBookingUrl} target="_blank" rel="noopener noreferrer">Book a demo <span>→</span></a></div>
 
       <nav className="nav" aria-label="Main navigation">
         <a className="brand" href="#top" aria-label="Nexora Systems home">
@@ -82,10 +82,10 @@ export default function Home() {
       <section className="hero" id="top">
         <div className="hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow">AI automation + digital systems for schools, online sellers, and hotels</p>
+            <p className="eyebrow">AI automation + digital systems for schools, online businesses, and hotels</p>
             <h1>Less busywork.<br />More <em>momentum.</em></h1>
             <p className="hero-lead">
-              We help schools, online sellers, and hotels simplify repetitive work, respond to customers faster,
+              We help schools, online businesses, and hotels simplify repetitive work, respond to customers faster,
               and build digital tools around how they operate.
             </p>
           </div>
@@ -111,7 +111,7 @@ export default function Home() {
 
       <section className="intro" id="services">
         <div className="section-shell">
-          <p className="eyebrow navy">For schools, online sellers, and hotels</p>
+          <p className="eyebrow navy">For schools, online businesses, and hotels</p>
           <h2>Better systems for<br />work that <em>matters.</em></h2>
           <div className="service-grid">
             <article className="service-card sky-card">
