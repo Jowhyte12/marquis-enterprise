@@ -13,9 +13,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 
 ## AI concierge setup
 
-Maira sends chat messages through the server-side route at `app/api/chat/route.ts`. To use the n8n Chat Trigger, configure `N8N_MAIRA_WEBHOOK_URL` with the active n8n Chat URL in Vercel and redeploy. Keep it server-side; do not use a `NEXT_PUBLIC_` prefix or commit the webhook URL. The workflow should be active, accept embedded chat, and return a text response (`output`, `text`, `reply`, or `response`). Each chat session reuses a session ID so an n8n memory node can maintain context.
-
-If `N8N_MAIRA_WEBHOOK_URL` is unset, Maira falls back to OpenAI; configure `OPENAI_API_KEY` in Vercel for that option. Each message sent to n8n starts a workflow execution.
+Maira uses the OpenAI API through the server-side route at `app/api/chat/route.ts`. Configure `OPENAI_API_KEY` as a production environment variable in Vercel. Do not commit the key to the repository.
 
 ## Deploy
 
