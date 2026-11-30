@@ -7,17 +7,11 @@ import "./contact-actions.css";
 
 type Message = { role: "agent" | "user"; text: string };
 
-const replies: Record<string, string> = {
-  support: "I can help plan a customer-support assistant that answers common questions from organization-approved information and hands complex queries to staff.",
-  app: "I can help scope an accessible website, online store, booking experience, or app around your team's needs.",
-  automation: "I can help map a repeatable workflow, such as enquiries, order follow-ups, or staff handoffs, and explore what could be automated.",
-  integrate: "I can help plan a connection between the tools your team already uses. The right approach depends on those systems.",
-};
-
 const demoBookingUrl = "https://calendar.app.google/eLYpscw8537dmcaD6";
 
 export default function Home() {
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const chatSessionId = useRef<string | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
   const [input, setInput] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
@@ -51,26 +45,26 @@ export default function Home() {
     setMessages((current) => [...current, { role: "user", text: message }]);
     setInput("");
     setChatLoading(true);
+    const sessionId =
+      chatSessionId.current ?? window.crypto.randomUUID();
+    chatSessionId.current = sessionId;
 
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, history: messages }),
+        body: JSON.stringify({ message, history: messages, sessionId }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Maira could not respond.");
       setMessages((current) => [...current, { role: "agent", text: data.reply }]);
     } catch {
-      const value = message.toLowerCase();
-      let reply = "I can help explore workflow automation, customer-support AI, websites, apps, or integrations for schools, online businesses, and hotels. What would save your team the most time?";
-      if (value.includes("support") || value.includes("customer")) reply = replies.support;
-      else if (value.includes("app") || value.includes("website") || value.includes("build")) reply = replies.app;
-      else if (value.includes("automat") || value.includes("workflow")) reply = replies.automation;
-      else if (value.includes("integrat") || value.includes("crm") || value.includes("api")) reply = replies.integrate;
       setMessages((current) => [
         ...current,
-        { role: "agent", text: reply },
+        {
+          role: "agent",
+          text: "Sorry, I couldn't reach Maira just now. Please try again or email nexorasystems15@gmail.com.",
+        },
       ]);
     } finally {
       setChatLoading(false);
